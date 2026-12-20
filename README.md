@@ -14,7 +14,7 @@ From `outputs/summary.txt` (3-bond synthetic basket, 25-scenario parallel yield 
 | Baseline futures price | 123.276405 |
 | Baseline CTD / conversion factor | SYN_A / 0.6500 |
 | Baseline CTD implied repo | 4.4000% |
-| CTD switches on the yield grid | 1 (to SYN_C at 4.5000% yield) |
+| CTD switches on the yield grid | 1 (first grid yield where SYN_C becomes CTD: 4.5000%, grid step 25 bp) |
 | Net basis identity, max residual | 0.000000000000 |
 
 ![Net basis by bond across the parallel yield grid (synthetic basket)](outputs/ctd_switch.png)

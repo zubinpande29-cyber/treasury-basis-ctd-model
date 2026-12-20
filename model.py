@@ -146,7 +146,7 @@ def run():
         f"Baseline CTD net basis: {base.net_basis:.6f}",
         f"Baseline CTD implied repo: {base.implied_repo:.4%}",
         f"CTD switches on grid: {len(switches)}",
-        *[f"Switch at yield {r.yield_rate:.4%}: {r.bond}" for r in switches.itertuples()],
+        *[f"First grid yield where the CTD differs from baseline {r.yield_rate:.4%}: {r.bond} (grid step 25 bp, exact crossing lies between the previous grid point and this one)" for r in switches.itertuples()],
         f"Grid endpoints: {selected.iloc[0].bond} to {selected.iloc[-1].bond}",
         f"Net basis identity max residual: {np.max(np.abs(frame.net_basis - (frame.forward_clean - futures * frame.cf))):.12f}",
     ])

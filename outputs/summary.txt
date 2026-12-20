@@ -11,6 +11,6 @@ Baseline CTD carry: -0.258254
 Baseline CTD net basis: -0.000000
 Baseline CTD implied repo: 4.4000%
 CTD switches on grid: 1
-Switch at yield 4.5000%: SYN_C
+First grid yield where the CTD differs from baseline 4.5000%: SYN_C (grid step 25 bp, exact crossing lies between the previous grid point and this one)
 Grid endpoints: SYN_A to SYN_C
 Net basis identity max residual: 0.000000000000
