@@ -1,0 +1,13 @@
+{
+  "provenance": "Entire basket, yield level, repo and stress grid are synthetic assumptions. No downloaded market data. Not an actual exchange deliverable basket.",
+  "settlement": "2026-12-01",
+  "delivery": "2027-03-01",
+  "baseline_yield": 0.0425,
+  "repo_rate": 0.044,
+  "yield_shifts_bp": [-225, -200, -175, -150, -125, -100, -75, -50, -25, 0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375],
+  "basket": [
+    {"id": "SYN_A", "coupon": 0.025, "maturity": "2042-11-15"},
+    {"id": "SYN_B", "coupon": 0.045, "maturity": "2045-11-15"},
+    {"id": "SYN_C", "coupon": 0.065, "maturity": "2048-11-15"}
+  ]
+}

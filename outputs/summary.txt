@@ -1,0 +1,16 @@
+Run date: 2026-12-20
+Basket size: 3
+Yield grid scenarios: 25
+Baseline synthetic yield: 4.2500%
+Assumed repo rate: 4.4000%
+Baseline futures price: 123.276405
+Baseline CTD: SYN_A
+Baseline CTD conversion factor: 0.6500
+Baseline CTD gross basis: -0.258254
+Baseline CTD carry: -0.258254
+Baseline CTD net basis: -0.000000
+Baseline CTD implied repo: 4.4000%
+CTD switches on grid: 1
+Switch at yield 4.5000%: SYN_C
+Grid endpoints: SYN_A to SYN_C
+Net basis identity max residual: 0.000000000000
