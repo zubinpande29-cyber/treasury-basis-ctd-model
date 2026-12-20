@@ -1,19 +1,46 @@
 # Treasury Cash-Futures Basis and CTD Switch
 
-A reproducible synthetic Treasury basket showing conversion factors, cash-futures basis, financing carry, implied repo and cheapest-to-deliver selection under parallel yield stresses.
+Models conversion factors, cash-futures basis, carry, implied repo and cheapest-to-deliver (CTD) selection for a Treasury basket under parallel yield stresses.
 
-Run from this directory:
+**Data:** entirely HYPOTHETICAL / SYNTHETIC. The basket, baseline yield, repo rate and futures price are made-up inputs in `data/inputs.json`. No real market data, quotes or licensed prices are used, and the basket is not an actual exchange deliverable list.
+
+## Results
+
+From `outputs/summary.txt` (3-bond synthetic basket, 25-scenario parallel yield grid):
+
+| Metric | Value |
+|---|---|
+| Baseline synthetic yield / repo rate | 4.2500% / 4.4000% |
+| Baseline futures price | 123.276405 |
+| Baseline CTD / conversion factor | SYN_A / 0.6500 |
+| Baseline CTD implied repo | 4.4000% |
+| CTD switches on the yield grid | 1 (to SYN_C at 4.5000% yield) |
+| Net basis identity, max residual | 0.000000000000 |
+
+![CTD switch across the parallel yield grid](outputs/ctd_switch.png)
+
+## How to run
+
+Needs Python 3, NumPy, pandas and matplotlib. No network access.
 
 ```sh
 python3 model.py
-python3 -m unittest discover -s tests -v
+python3 -m pytest -q                      # or: python3 -m unittest discover -s tests -v
 ```
 
-Requires Python 3, NumPy, pandas and matplotlib. Uses only existing packages. No network access is required.
+## Limits
+
+- All inputs are hypothetical; baseline net basis is zero by construction because futures are initialized to the minimum conversion-adjusted forward clean price.
+- The stress grid holds futures and repo fixed, so it is a conditional delivery comparison, not a forecast of equilibrium futures prices.
+- The switch yield is a grid observation, not an interpolated exact crossing.
+- Not externally certified: exchange specifications could not be retrieved offline, and conversion factors use the CME long bond convention only.
+- Out of scope: delivery timing, coupon specialness, curve shape changes, liquidity, margin funding, delivery option valuation, holidays, settlement lag and transaction costs.
+
+## Details
 
 All inputs are hypothetical and recorded in `data/inputs.json`. No public yield download or licensed security prices are included. The baseline yield is synthetic. Prices are calculated from this yield, rather than presented as observed quotes. The basket is not an actual exchange deliverable list.
 
-Outputs include the full basket scenario table, selected CTD table, a plot and the printed summary in `outputs/`. See `Project_Notes.md` for results and scope.
+Outputs include the full basket scenario table, selected CTD table, a plot and the printed summary in `outputs/`.
 
 ## Conventions
 
