@@ -17,7 +17,7 @@ From `outputs/summary.txt` (3-bond synthetic basket, 25-scenario parallel yield 
 | CTD switches on the yield grid | 1 (to SYN_C at 4.5000% yield) |
 | Net basis identity, max residual | 0.000000000000 |
 
-![CTD switch across the parallel yield grid](outputs/ctd_switch.png)
+![Net basis by bond across the parallel yield grid (synthetic basket)](outputs/ctd_switch.png)
 
 ## How to run
 
